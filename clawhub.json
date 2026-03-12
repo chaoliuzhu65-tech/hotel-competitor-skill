@@ -4,10 +4,10 @@
   "description": "酒店竞争分析 SKILL - 面向 OpenClaw 生态的酒店行业垂直技能，支持兜底版/标准版/进阶版三阶能力，适配妙搭/ArkClaw 部署",
   "author": "OpenClaw Hotel Skill Team",
   "license": "MIT",
-  "homepage": "https://github.com/openclaw/hotel-competitor-skill",
+  "homepage": "https://github.com/chaoliuzhu65-tech/hotel-competitor-skill",
   "repository": {
     "type": "git",
-    "url": "https://github.com/openclaw/hotel-competitor-skill.git"
+    "url": "https://github.com/chaoliuzhu65-tech/hotel-competitor-skill.git"
   },
   "keywords": [
     "hotel",
