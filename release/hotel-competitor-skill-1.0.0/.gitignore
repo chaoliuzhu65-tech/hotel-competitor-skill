@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Config
+config/amap_key.json
+config/deployment.yaml
+config/arkclaw_cluster.yaml
+
+# Data
+data/*.csv
+data/*.xlsx
+data/*.json
+
+# Reports
+reports/*.md
+reports/*.html
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
