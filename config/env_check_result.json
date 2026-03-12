@@ -1,0 +1,40 @@
+{
+  "score": 0,
+  "mode": "basic",
+  "checks": {
+    "python": {
+      "status": "✅",
+      "version": "3.12.3",
+      "message": "Python 3.12.3"
+    },
+    "node": {
+      "status": "✅",
+      "version": "v24.14.0",
+      "message": "Node.js v24.14.0",
+      "optional": true
+    },
+    "amap_key": {
+      "status": "❌",
+      "message": "高德 API Key 未配置"
+    },
+    "scrapling": {
+      "status": "⚠️",
+      "message": "Scrapling 未安装（可选，用于 OTA 价格抓取）",
+      "optional": true
+    },
+    "brave_api": {
+      "status": "❌",
+      "message": "Brave API 未配置",
+      "optional": true
+    },
+    "feishu": {
+      "status": "⚠️",
+      "message": "飞书集成未安装（可选，用于报告分享）",
+      "optional": true
+    }
+  },
+  "missing_deps": [],
+  "optional_deps": [
+    "scrapling"
+  ]
+}

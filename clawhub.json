@@ -1,0 +1,162 @@
+{
+  "name": "hotel-competitor-skill",
+  "version": "1.0.0",
+  "description": "酒店竞争分析 SKILL - 面向 OpenClaw 生态的酒店行业垂直技能，支持兜底版/标准版/进阶版三阶能力，适配妙搭/ArkClaw 部署",
+  "author": "OpenClaw Hotel Skill Team",
+  "license": "MIT",
+  "homepage": "https://github.com/openclaw/hotel-competitor-skill",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openclaw/hotel-competitor-skill.git"
+  },
+  "keywords": [
+    "hotel",
+    "competitor-analysis",
+    "openclaw-skill",
+    "business-intelligence",
+    "hospitality"
+  ],
+  "categories": [
+    "business",
+    "analysis",
+    "hospitality",
+    "data-scraping"
+  ],
+  "skills": [
+    {
+      "name": "amap-poi-search",
+      "path": "skills/amap-poi-search",
+      "description": "高德地图 POI 搜索技能"
+    },
+    {
+      "name": "amap-lbs-skill",
+      "path": "skills/amap-lbs-skill",
+      "description": "高德地图 LBS 综合服务技能"
+    }
+  ],
+  "scripts": {
+    "install": "./scripts/install.sh",
+    "env-check": "python3 scripts/env_check.py",
+    "setup": "./scripts/setup_wizard.sh",
+    "deploy": "./scripts/deploy.sh",
+    "analyze": "python3 scripts/hotel_analysis.py"
+  },
+  "dependencies": {
+    "python": ">=3.8",
+    "packages": [
+      "requests",
+      "pandas",
+      "openpyxl",
+      "pyyaml"
+    ],
+    "optional": [
+      "scrapling",
+      "folium"
+    ]
+  },
+  "capabilities": {
+    "basic": {
+      "name": "兜底版",
+      "description": "零成本，手动数据，基础报告",
+      "requirements": [],
+      "features": [
+        "手动输入竞争对手",
+        "Excel 数据导入",
+        "基础数据分析",
+        "Markdown 报告生成"
+      ]
+    },
+    "standard": {
+      "name": "标准版",
+      "description": "高德 API，自动搜索，地图可视化",
+      "requirements": [
+        "amap_api_key"
+      ],
+      "features": [
+        "自动搜索周边酒店",
+        "精准距离计算",
+        "基础评分对比",
+        "地图可视化链接",
+        "定期监控（半自动）"
+      ]
+    },
+    "advanced": {
+      "name": "进阶版",
+      "description": "完整能力，OTA 抓取，网评分析，自动监控",
+      "requirements": [
+        "amap_api_key",
+        "scrapling",
+        "brave_api (optional)"
+      ],
+      "features": [
+        "标准版所有功能",
+        "OTA 实时价格抓取",
+        "网评详细分析",
+        "自定义地图可视化",
+        "自动监控告警",
+        "趋势预测"
+      ]
+    }
+  },
+  "deployment": {
+    "miaoda": {
+      "name": "妙搭部署",
+      "description": "单体酒店，单点位部署",
+      "script": "./scripts/deploy.sh",
+      "config_template": "config/miaoda_config.yaml"
+    },
+    "arkclaw": {
+      "name": "ArkClaw 部署",
+      "description": "酒店集团，集群部署",
+      "script": "./scripts/deploy.sh --mode arkclaw",
+      "config_template": "config/arkclaw_cluster.yaml"
+    }
+  },
+  "usage": {
+    "quick_start": {
+      "basic": "python3 scripts/hotel_analysis.py --mode basic --hotel '酒店名称'",
+      "standard": "python3 scripts/hotel_analysis.py --mode standard --hotel '酒店名称' --location '经度，纬度'",
+      "advanced": "python3 scripts/hotel_analysis.py --mode advanced --hotel '酒店名称' --fetch-ota-prices --analyze-reviews"
+    },
+    "examples": [
+      {
+        "name": "单体酒店月度分析",
+        "command": "python3 scripts/hotel_analysis.py --mode standard --hotel '天津瑞湾开元名都酒店' --location '117.709941,39.001039' --radius 3000"
+      },
+      {
+        "name": "区域批量分析",
+        "command": "python3 scripts/hotel_analysis.py --mode standard --input 'data/hotel_list.csv' --output-dir 'reports/batch/'"
+      },
+      {
+        "name": "集团实时监控",
+        "command": "python3 scripts/group_analysis.py --config 'config/arkclaw_cluster.yaml'"
+      }
+    ]
+  },
+  "documentation": {
+    "readme": "README.md",
+    "overview": "docs/overview.md",
+    "examples": "docs/usage_examples.md",
+    "scenarios": "docs/scenarios.md",
+    "api_reference": "docs/api_reference.md",
+    "faq": "docs/faq.md"
+  },
+  "support": {
+    "issues": "https://github.com/openclaw/hotel-competitor-skill/issues",
+    "email": "support@hotel-skill.com",
+    "community": "https://discord.gg/openclaw"
+  },
+  "changelog": {
+    "1.0.0": {
+      "date": "2026-03-12",
+      "changes": [
+        "初始版本发布",
+        "三阶能力体系（兜底/标准/进阶）",
+        "环境检测与引导配置",
+        "妙搭/ArkClaw 部署支持",
+        "6 个真实使用场景",
+        "完整文档和示例"
+      ]
+    }
+  }
+}
